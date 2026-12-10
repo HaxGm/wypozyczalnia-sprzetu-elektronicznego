@@ -9,7 +9,7 @@ from common import BUSINESS_START, COLUMNS, TODAY, reset_random
 from gen_customers import BUSINESS_SHARE, _email, generate_customers
 
 TEXT_LIMITS = {"first_name": 50, "last_name": 50, "address": 200, "phone_number": 20, "email": 100}
-PHONE_RE = re.compile(r"\+?\d{9,15}")  # reguła z README
+PHONE_RE = re.compile(r"\+?\d{9,15}")  # reguła z docs/SCHEMA.md
 EMAIL_RE = re.compile(r"[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}", re.IGNORECASE)
 NIP_WEIGHTS = (6, 5, 7, 2, 3, 4, 5, 6, 7)
 
