@@ -3,14 +3,7 @@
 -- działanie bazy (etap 03.12).
 --
 -- Uruchomienie (po załadowaniu 01_schema.sql i 02_data.sql):
---   psql -d wypozyczalnia -a -f sql/03_queries.sql > docs/03_results.txt 2>&1
---
--- "Dzisiaj" w danych to 26.11.2026 (stała TODAY z generatora),
--- dlatego zamiast CURRENT_DATE używamy DATE '2026-11-26'.
---
--- Data zwrotu jest zapisywana osobno dla każdej pozycji
--- (rental_items.return_date). Wypożyczenie jest w toku, dopóki któraś
--- jego nieanulowana pozycja ma return_date = NULL.
+--   psql -d wypozyczalnia -a -f sql/03_queries.sql > docs/examples.txt 2>&1
 -- =====================================================================
 
 
