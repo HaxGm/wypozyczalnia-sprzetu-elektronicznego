@@ -11,9 +11,9 @@ Przechowuje informacje o klientach: osobach prywatnych i firmach.
 | Nazwa kolumny | Opis | Typ | Warunki |
 | --- | --- | --- | --- |
 | `customer_id` | Unikalny identyfikator klienta. | `integer` | `PRIMARY KEY`, autoinkrementacja |
-| `first_name` | Imię klienta. | `varchar(50)` | `NOT NULL` |
-| `last_name` | Nazwisko klienta. | `varchar(50)` | `NOT NULL` |
-| `address` | Adres zamieszkania klienta lub siedziby firmy. | `varchar(200)` | `NOT NULL` |
+| `first_name` | Imię klienta. | `varchar(50)` | `NOT NULL`, niepuste (nie może być `''` ani składać się z samych spacji) |
+| `last_name` | Nazwisko klienta. | `varchar(50)` | `NOT NULL`, niepuste (nie może być `''` ani składać się z samych spacji) |
+| `address` | Adres zamieszkania klienta lub siedziby firmy. | `varchar(200)` | `NOT NULL`, niepuste (nie może być `''` ani składać się z samych spacji) |
 | `phone_number` | Numer telefonu klienta. | `varchar(20)` | `NOT NULL`, od 9 do 15 cyfr, opcjonalny `+` na początku |
 | `email` | Adres e-mail klienta. | `varchar(100)` | `NOT NULL`, `UNIQUE`, poprawny format adresu e-mail |
 | `nip` | Numer NIP, wypełniany tylko dla klientów biznesowych. | `varchar(10)` | Dopuszcza `NULL`, `UNIQUE`, 10 cyfr, poprawna cyfra kontrolna |

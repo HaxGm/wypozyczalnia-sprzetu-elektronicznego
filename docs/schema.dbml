@@ -32,7 +32,7 @@ Table customers {
   customer_id integer [pk, increment]
   first_name varchar(50) [not null, note: 'niepuste']
   last_name varchar(50) [not null, note: 'niepuste']
-  address varchar(200) [not null, note: 'adres zamieszkania lub siedziby firmy']
+  address varchar(200) [not null, note: 'niepusty; adres zamieszkania lub siedziby firmy']
   phone_number varchar(20) [not null, note: '9–15 cyfr, opcjonalny + na początku']
   email varchar(100) [not null, unique, note: 'format adresu e-mail']
   nip varchar(10) [null, unique, note: 'tylko klienci biznesowi; 10 cyfr, poprawna cyfra kontrolna']
