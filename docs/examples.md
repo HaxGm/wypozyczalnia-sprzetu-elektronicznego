@@ -1,10 +1,10 @@
-# Wyniki zapytań sprawdzających — `sql/03_queries.sql`
+# Wyniki zapytań sprawdzających — `tests/sql/test_queries.sql`
 
 **Wypożyczalnia sprzętu elektronicznego: zapytania sprawdzające działanie bazy (etap 03.12).**
 
 Uruchomienie (po załadowaniu 01_schema.sql i 02_data.sql):
 ```powershell
-psql -d wypozyczalnia -a -f sql/03_queries.sql > docs/examples.txt 2>&1
+psql -d wypozyczalnia -a -f tests/sql/test_queries.sql > docs/examples.txt 2>&1
 ```
 
 "Dzisiaj" w danych to 26.11.2026 (stała TODAY z generatora),
@@ -107,7 +107,7 @@ DELETE FROM customers WHERE customer_id = (SELECT min(customer_id) FROM rentals)
 **Wynik:**
 
 ```text
-psql:sql/03_queries.sql:46: ERROR:  update or delete on table "customers" violates RESTRICT setting of foreign key constraint "rentals_customer_id_fkey" on table "rentals"
+psql:tests/sql/test_queries.sql:39: ERROR:  update or delete on table "customers" violates RESTRICT setting of foreign key constraint "rentals_customer_id_fkey" on table "rentals"
 DETAIL:  Key (customer_id)=(1) is referenced from table "rentals".
 ```
 

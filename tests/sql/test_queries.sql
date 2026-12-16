@@ -3,7 +3,7 @@
 -- działanie bazy (etap 03.12).
 --
 -- Uruchomienie (po załadowaniu 01_schema.sql i 02_data.sql):
---   psql -d wypozyczalnia -a -f sql/03_queries.sql > docs/examples.txt 2>&1
+--   psql -d wypozyczalnia -a -f tests/sql/test_queries.sql > docs/examples.txt 2>&1
 -- =====================================================================
 
 

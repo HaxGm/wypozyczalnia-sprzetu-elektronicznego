@@ -19,6 +19,7 @@ Jak to jest rozwiązane:
 ![Diagram ERD](docs/schema.svg)
 
 Opis tabel i kolumn: [docs/SCHEMA.md](docs/SCHEMA.md). Zasady generowania danych: [docs/DATA.md](docs/DATA.md).
+Funkcje, przykłady wywołań i testy SQL: [docs/FUNCTIONS.md](docs/FUNCTIONS.md).
 
 ## Uruchomienie
 
@@ -40,6 +41,10 @@ python scripts/generate_data.py
 createdb wypozyczalnia
 psql -d wypozyczalnia -v ON_ERROR_STOP=1 -f sql/01_schema.sql
 psql -d wypozyczalnia -v ON_ERROR_STOP=1 -f sql/02_data.sql
+
+# funkcje bazy danych i ich testy
+psql -d wypozyczalnia -v ON_ERROR_STOP=1 -f sql/04_functions.sql
+psql -d wypozyczalnia -v ON_ERROR_STOP=1 -f tests/sql/test_functions.sql
 ```
 
 - Do samego wczytania danych Python nie jest potrzebny, bo `sql/02_data.sql` jest w repozytorium.
