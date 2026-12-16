@@ -26,6 +26,7 @@ błąd `23514` z opisem po polsku i nic nie zostaje zapisane.
 Potem kopiuje do pozycji stawkę i kaucję z `equipment`. Przy zmianie pozycji nie pozwala:
 - zmienić sprzętu ani stawki,
 - cofnąć zwrotu ani anulowania,
+- zwrócić anulowanej pozycji ani anulować zwróconej,
 - wpisać daty zwrotu sprzed daty wypożyczenia.
 
 Za każdym razem liczy karę przez `calculate_penalty`.

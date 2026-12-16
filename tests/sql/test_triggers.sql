@@ -231,6 +231,9 @@ BEGIN
     PERFORM pg_temp.expect_error(
         'UPDATE public.rental_items SET is_cancelled = false WHERE rental_item_id = -900005',
         'nie można cofnąć');
+    PERFORM pg_temp.expect_error(
+        'UPDATE public.rental_items SET return_date = ''2026-12-12 10:00'' WHERE rental_item_id = -900005',
+        'jest anulowana, więc nie można jej zwrócić');
 END;
 $$;
 

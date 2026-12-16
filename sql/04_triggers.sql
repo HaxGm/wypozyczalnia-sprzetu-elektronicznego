@@ -198,6 +198,10 @@ BEGIN
             RAISE EXCEPTION 'Anulowania pozycji % nie można cofnąć.', NEW.rental_item_id
                 USING ERRCODE = '23514';
         END IF;
+        IF OLD.is_cancelled AND NEW.return_date IS NOT NULL THEN
+            RAISE EXCEPTION 'Pozycja % jest anulowana, więc nie można jej zwrócić.', NEW.rental_item_id
+                USING ERRCODE = '23514';
+        END IF;
         IF NEW.is_cancelled AND NEW.return_date IS NOT NULL THEN
             RAISE EXCEPTION 'Pozycja % jest zwrócona, więc nie można jej anulować.', NEW.rental_item_id
                 USING ERRCODE = '23514';
