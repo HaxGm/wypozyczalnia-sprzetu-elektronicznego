@@ -44,8 +44,8 @@ psql -d wypozyczalnia -v ON_ERROR_STOP=1 -f sql/01_schema.sql
 psql -d wypozyczalnia -v ON_ERROR_STOP=1 -f sql/02_data.sql
 
 # funkcje i triggery (po danych)
-psql -d wypozyczalnia -v ON_ERROR_STOP=1 -f sql/04_functions.sql
-psql -d wypozyczalnia -v ON_ERROR_STOP=1 -f sql/05_triggers.sql
+psql -d wypozyczalnia -v ON_ERROR_STOP=1 -f sql/03_functions.sql
+psql -d wypozyczalnia -v ON_ERROR_STOP=1 -f sql/04_triggers.sql
 
 # testy SQL
 psql -d wypozyczalnia -v ON_ERROR_STOP=1 -f tests/sql/test_functions.sql

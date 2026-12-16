@@ -1,5 +1,5 @@
 -- Triggery wypożyczalni: reguły, które wymagają kilku tabel.
--- Wczytaj po sql/01_schema.sql, sql/02_data.sql i sql/04_functions.sql.
+-- Wczytaj po sql/01_schema.sql, sql/02_data.sql i sql/03_functions.sql.
 -- sql/02_data.sql zawiera gotowe statusy, zwroty i kary, więc wczytuje się go przed triggerami.
 -- Opis reguł: docs/TRIGGERS.md. Naruszenie reguły zgłasza błąd 23514 (check_violation).
 

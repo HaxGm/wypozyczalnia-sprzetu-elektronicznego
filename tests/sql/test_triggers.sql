@@ -1,4 +1,4 @@
--- Testy po wczytaniu 01_schema.sql, 02_data.sql, 04_functions.sql i 05_triggers.sql.
+-- Testy po wczytaniu 01_schema.sql, 02_data.sql, 03_functions.sql i 04_triggers.sql.
 -- psql -d wypozyczalnia -v ON_ERROR_STOP=1 -f tests/sql/test_triggers.sql
 -- Rekordy testowe mają ujemne ID, więc nie przesuwają sekwencji tabel.
 
@@ -31,7 +31,7 @@ BEGIN
               AND tgname IN ('rentals_check', 'rentals_propagate', 'rental_items_check',
                              'rental_items_equipment_status', 'equipment_check',
                              'payments_check')) = 6,
-        'Najpierw wczytaj sql/05_triggers.sql.';
+        'Najpierw wczytaj sql/04_triggers.sql.';
 
     -- Dane generatora spełniają reguły pilnowane przez triggery.
     ASSERT NOT EXISTS (

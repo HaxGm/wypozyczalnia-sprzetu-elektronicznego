@@ -1,6 +1,6 @@
 # Funkcje bazy danych
 
-Definicje znajdują się w [`sql/04_functions.sql`](../sql/04_functions.sql).
+Definicje znajdują się w [`sql/03_functions.sql`](../sql/03_functions.sql).
 Funkcje obliczają należności i zwracają raporty. Nie zapisują kar ani płatności
 i nie zmieniają statusów sprzętu.
 
@@ -20,7 +20,7 @@ Do poniższych przykładów potrzebne są tabele z `sql/01_schema.sql` i dane
 z `sql/02_data.sql`. Następnie w głównym katalogu projektu wykonaj:
 
 ```bash
-psql -d wypozyczalnia -v ON_ERROR_STOP=1 -f sql/04_functions.sql
+psql -d wypozyczalnia -v ON_ERROR_STOP=1 -f sql/03_functions.sql
 ```
 
 Plik można wczytać ponownie, żeby zaktualizować definicje funkcji.

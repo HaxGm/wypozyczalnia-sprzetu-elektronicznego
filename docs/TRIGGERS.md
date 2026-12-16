@@ -3,11 +3,11 @@
 ## Uruchomienie
 
 ```bash
-psql -d wypozyczalnia -v ON_ERROR_STOP=1 -f sql/05_triggers.sql
+psql -d wypozyczalnia -v ON_ERROR_STOP=1 -f sql/04_triggers.sql
 psql -d wypozyczalnia -v ON_ERROR_STOP=1 -f tests/sql/test_triggers.sql
 ```
 
-Triggery wczytuje się po `sql/02_data.sql` i `sql/04_functions.sql`. Po ponownym uruchomieniu
+Triggery wczytuje się po `sql/02_data.sql` i `sql/03_functions.sql`. Po ponownym uruchomieniu
 `sql/01_schema.sql` trzeba je wczytać jeszcze raz. Gdy trigger odrzuca polecenie, zgłasza
 błąd `23514` z opisem po polsku i nic nie zostaje zapisane.
 

@@ -1,5 +1,5 @@
--- Testy po wczytaniu 01_schema.sql, 02_data.sql i 04_functions.sql.
--- Działają także po wczytaniu 05_triggers.sql.
+-- Testy po wczytaniu 01_schema.sql, 02_data.sql i 03_functions.sql.
+-- Działają także po wczytaniu 04_triggers.sql.
 -- psql -d wypozyczalnia -v ON_ERROR_STOP=1 -f tests/sql/test_functions.sql
 -- Rekordy testowe mają ujemne ID, więc nie przesuwają sekwencji tabel.
 
