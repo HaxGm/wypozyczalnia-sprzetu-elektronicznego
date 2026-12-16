@@ -181,5 +181,3 @@ dostępność sprzętu, raport przetrzymań oraz błędne argumenty. Porównują
 wyniki funkcji z danymi generatora. Rekordy tworzone przez testy są wycofywane
 przez `ROLLBACK`, a sekwencje tabel pozostają bez zmian.
 
-Ten zestaw testów uruchamiaj przed dodaniem triggerów: sam ustawia statusy
-sprzętu i kary w rekordach testowych.

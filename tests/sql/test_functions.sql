@@ -1,4 +1,5 @@
 -- Testy po wczytaniu 01_schema.sql, 02_data.sql i 04_functions.sql.
+-- Działają także po wczytaniu 05_triggers.sql.
 -- psql -d wypozyczalnia -v ON_ERROR_STOP=1 -f tests/sql/test_functions.sql
 -- Rekordy testowe mają ujemne ID, więc nie przesuwają sekwencji tabel.
 
@@ -106,33 +107,52 @@ INSERT INTO public.customers (
     'functions-test@example.invalid', DATE '2024-11-26'
 );
 
--- Aktualny cennik różni się od stawek zapisanych w pozycjach wypożyczenia.
+-- Kolejność jak w prawdziwej obsłudze: wypożyczenie, zwroty i anulowania, potem
+-- zmiana cennika i statusów. Dzięki temu dane są poprawne z triggerami i bez nich.
 INSERT INTO public.equipment (
     equipment_id, name, category, manufacturer, serial_number,
     daily_rate, deposit, status, purchase_date
 ) VALUES
-    (-900001, 'Test 1', '__functions_test__', 'Test', 'FUNCTIONS-TEST-1', 900, 9000, 'available', '2024-01-01'),
-    (-900002, 'Test 2', '__functions_test__', 'Test', 'FUNCTIONS-TEST-2', 800, 5000, 'rented', '2024-01-01'),
-    (-900003, 'Test 3', '__functions_test__', 'Test', 'FUNCTIONS-TEST-3', 999, 9999, 'maintenance', '2024-01-01'),
-    (-900004, 'Test 4', '__functions_test__', 'Test', 'FUNCTIONS-TEST-4', 500, 5000, 'retired', '2024-01-01'),
-    (-900005, 'Test 5', '__functions_test__', 'Test', 'FUNCTIONS-TEST-5', 99, 0, 'available', '2024-01-01');
+    (-900001, 'Test 1', '__functions_test__', 'Test', 'FUNCTIONS-TEST-1', 100, 300, 'available', '2024-01-01'),
+    (-900002, 'Test 2', '__functions_test__', 'Test', 'FUNCTIONS-TEST-2', 50, 0, 'available', '2024-01-01'),
+    (-900003, 'Test 3', '__functions_test__', 'Test', 'FUNCTIONS-TEST-3', 999, 9999, 'available', '2024-01-01'),
+    (-900004, 'Test 4', '__functions_test__', 'Test', 'FUNCTIONS-TEST-4', 100, 1000, 'available', '2024-01-01'),
+    (-900005, 'Test 5', '__functions_test__', 'Test', 'FUNCTIONS-TEST-5', 25, 0, 'available', '2024-01-01');
 
-INSERT INTO public.rentals (rental_id, customer_id, rental_date, due_date, is_cancelled)
+INSERT INTO public.rentals (rental_id, customer_id, rental_date, due_date)
 VALUES
-    (-900001, -900001, '2026-12-10 10:00', '2026-12-13', false),
-    (-900002, -900001, '2026-12-10 10:00', '2026-12-13', true),
-    (-900003, -900001, '2026-12-10 10:00', '2026-12-13', false),
-    (-900004, -900001, '2026-12-10 10:00', '2026-12-11', false);
+    (-900001, -900001, '2026-12-10 10:00', '2026-12-13'),
+    (-900002, -900001, '2026-12-10 10:00', '2026-12-13'),
+    (-900003, -900001, '2026-12-10 10:00', '2026-12-13'),
+    (-900004, -900001, '2026-12-10 10:00', '2026-12-11');
 
-INSERT INTO public.rental_items (
-    rental_item_id, rental_id, equipment_id, daily_rate, deposit,
-    return_date, penalty, is_cancelled
-) VALUES
-    (-900001, -900001, -900001, 100, 300, '2026-12-14 12:00', 150, false),
-    (-900002, -900001, -900002, 50, 0, NULL, NULL, false),
-    (-900003, -900001, -900003, 999, 9999, NULL, NULL, true),
-    (-900004, -900002, -900004, 100, 1000, NULL, NULL, true),
-    (-900005, -900004, -900005, 25, 0, '2026-12-11 18:00', 0, false);
+INSERT INTO public.rental_items (rental_item_id, rental_id, equipment_id, daily_rate, deposit)
+VALUES
+    (-900001, -900001, -900001, 100, 300),
+    (-900002, -900001, -900002, 50, 0),
+    (-900003, -900001, -900003, 999, 9999),
+    (-900004, -900002, -900004, 100, 1000),
+    (-900005, -900004, -900005, 25, 0);
+
+UPDATE public.rental_items SET return_date = '2026-12-14 12:00', penalty = 150
+WHERE rental_item_id = -900001;
+UPDATE public.rental_items SET return_date = '2026-12-11 18:00', penalty = 0
+WHERE rental_item_id = -900005;
+UPDATE public.rental_items SET is_cancelled = true
+WHERE rental_item_id IN (-900003, -900004);
+UPDATE public.rentals SET is_cancelled = true WHERE rental_id = -900002;
+
+-- Aktualny cennik różni się od stawek zapisanych w pozycjach wypożyczenia.
+UPDATE public.equipment AS e
+SET daily_rate = v.daily_rate, deposit = v.deposit, status = v.status::equipment_status
+FROM (VALUES
+    (-900001, 900, 9000, 'available'),
+    (-900002, 800, 5000, 'rented'),
+    (-900003, 999, 9999, 'maintenance'),
+    (-900004, 500, 5000, 'retired'),
+    (-900005, 99, 0, 'available')
+) AS v (equipment_id, daily_rate, deposit, status)
+WHERE e.equipment_id = v.equipment_id;
 
 -- Kilka wpłat i zwrotów tego samego typu nie może zwielokrotnić sum pozycji.
 INSERT INTO public.payments (payment_id, rental_id, payment_date, amount, method, type)

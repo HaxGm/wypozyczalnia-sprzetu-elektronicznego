@@ -20,6 +20,7 @@ Jak to jest rozwiązane:
 
 Opis tabel i kolumn: [docs/SCHEMA.md](docs/SCHEMA.md). Zasady generowania danych: [docs/DATA.md](docs/DATA.md).
 Funkcje, przykłady wywołań i testy SQL: [docs/FUNCTIONS.md](docs/FUNCTIONS.md).
+Triggery i reguły, których pilnują: [docs/TRIGGERS.md](docs/TRIGGERS.md).
 
 ## Uruchomienie
 
@@ -42,9 +43,13 @@ createdb wypozyczalnia
 psql -d wypozyczalnia -v ON_ERROR_STOP=1 -f sql/01_schema.sql
 psql -d wypozyczalnia -v ON_ERROR_STOP=1 -f sql/02_data.sql
 
-# funkcje bazy danych i ich testy
+# funkcje i triggery (po danych)
 psql -d wypozyczalnia -v ON_ERROR_STOP=1 -f sql/04_functions.sql
+psql -d wypozyczalnia -v ON_ERROR_STOP=1 -f sql/05_triggers.sql
+
+# testy SQL
 psql -d wypozyczalnia -v ON_ERROR_STOP=1 -f tests/sql/test_functions.sql
+psql -d wypozyczalnia -v ON_ERROR_STOP=1 -f tests/sql/test_triggers.sql
 ```
 
 - Do samego wczytania danych Python nie jest potrzebny, bo `sql/02_data.sql` jest w repozytorium.
