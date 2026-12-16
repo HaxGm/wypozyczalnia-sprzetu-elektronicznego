@@ -3,7 +3,7 @@
 -- działanie bazy (etap 03.12).
 --
 -- Uruchomienie (po załadowaniu 01_schema.sql i 02_data.sql):
---   psql -d wypozyczalnia -a -f sql/03_queries.sql > docs/examples.txt 2>&1
+--   psql -d wypozyczalnia -a -f tests/sql/test_queries.sql > docs/examples.txt 2>&1
 -- =====================================================================
 -- Q1. Liczba rekordów w tabelach
 --     Oczekiwane: customers 200, equipment 150, rentals 1000,
@@ -46,7 +46,7 @@ JOIN s b ON a.equipment_id = b.equipment_id
 BEGIN;
 BEGIN
 DELETE FROM customers WHERE customer_id = (SELECT min(customer_id) FROM rentals);
-psql:sql/03_queries.sql:39: ERROR:  update or delete on table "customers" violates RESTRICT setting of foreign key constraint "rentals_customer_id_fkey" on table "rentals"
+psql:tests/sql/test_queries.sql:39: ERROR:  update or delete on table "customers" violates RESTRICT setting of foreign key constraint "rentals_customer_id_fkey" on table "rentals"
 DETAIL:  Key (customer_id)=(1) is referenced from table "rentals".
 ROLLBACK;
 ROLLBACK
