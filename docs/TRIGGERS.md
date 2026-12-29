@@ -70,7 +70,8 @@ pozycji już zwróconych.
 
 ### `payments_check` (`payments`)
 
-**Cel:** żeby płatność dotyczyła prawdziwego, trwającego wypożyczenia.
+**Cel:** żeby płatność dotyczyła prawdziwego, nieanulowanego wypożyczenia.
 
-**Działanie:** odrzuca płatność za anulowane wypożyczenie i płatność z datą wcześniejszą
-niż wypożyczenie. Anulować wypożyczenie, które ma już płatności, wolno; płatności zostają w bazie.
+**Działanie:** odrzuca płatność z datą wcześniejszą niż wypożyczenie oraz płatność za anulowane
+wypożyczenie. Wyjątkiem jest zwrot kaucji (`deposit_refund`), bo kaucję wpłaconą przed anulowaniem
+trzeba oddać klientowi. Anulować wypożyczenie, które ma już płatności, wolno; płatności zostają w bazie.

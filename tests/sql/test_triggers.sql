@@ -255,6 +255,14 @@ BEGIN
         INSERT INTO public.payments (payment_id, rental_id, payment_date, amount, method, type)
         VALUES (-900099, -900002, '2026-12-10 10:00', 10, 'cash', 'rental_fee')
     $q$, 'anulowanego wypożyczenia');
+
+    -- Kaucję wpłaconą przed anulowaniem można oddać klientowi.
+    INSERT INTO public.payments (payment_id, rental_id, payment_date, amount, method, type)
+    VALUES (-900002, -900002, '2026-12-10 11:00', 100, 'cash', 'deposit_refund');
+    ASSERT (SELECT s.deposit_refunded = 100 FROM public.rental_summary(-900002) AS s);
+    PERFORM pg_temp.expect_error(
+        'UPDATE public.payments SET type = ''rental_fee'' WHERE payment_id = -900002',
+        'anulowanego wypożyczenia');
 END;
 $$;
 \echo 'OK: anulowanie pozycji i całego wypożyczenia'

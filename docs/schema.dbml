@@ -63,6 +63,10 @@ Table rentals {
   due_date date [not null, note: 'późniejsza niż rental_date; po przekroczeniu naliczana kara']
   is_cancelled boolean [not null, default: false, note: 'anulowanie wypożyczenia anuluje wszystkie jego pozycje']
 
+  indexes {
+    customer_id
+  }
+
   Note: 'Wypożyczenie – pakiet, może zawierać wiele egzemplarzy. Zwrot jest zapisywany osobno dla każdej pozycji (rental_items.return_date); wypożyczenie jest zamknięte, gdy wróciły wszystkie nieanulowane pozycje'
 }
 
@@ -79,6 +83,7 @@ Table rental_items {
 
   indexes {
     (rental_id, equipment_id) [unique]
+    equipment_id
   }
 
   Note: 'Pozycje wypożyczenia – tabela łącząca rentals i equipment (M:N)'
@@ -91,6 +96,10 @@ Table payments {
   amount numeric(10,2) [not null, note: '> 0; kierunek wynika z type']
   method payment_method [not null]
   type payment_type [not null]
+
+  indexes {
+    rental_id
+  }
 
   Note: 'Płatności: opłaty, kaucje, zwroty kaucji, kary'
 }

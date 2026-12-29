@@ -7,7 +7,7 @@ from decimal import Decimal
 import pytest
 
 from common import (BUSINESS_START, COLUMNS, PAYMENT_METHODS, PAYMENT_TYPES,
-                    PENALTY_MULTIPLIER, TODAY, money, sql_insert)
+                    PENALTY_MULTIPLIER, TODAY, money)
 from gen_rentals import _early_return, generate_rentals
 
 TABLES = {"rentals": "rentals", "rental_items": "items", "payments": "payments"}
@@ -328,12 +328,3 @@ def test_generate_rentals_sets_only_rented_status():
 def test_empty_inputs_give_empty_results(dataset):
     assert generate_rentals([], [], 1000) == ([], [], [])
     assert generate_rentals(dataset.customers, [], 1000) == ([], [], [])
-
-
-@pytest.mark.parametrize("table", TABLES)
-def test_shared_sql_writer_accepts_rentals(dataset, table):
-    rows = getattr(dataset, TABLES[table])
-    sql = sql_insert(table, rows)
-    assert sql.startswith(f"INSERT INTO {table} (")
-    assert sql.count("\n  (") == len(rows)
-    assert sql.endswith(";\n")

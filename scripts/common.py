@@ -88,9 +88,6 @@ PRIMARY_KEYS = {table: cols[0] for table, cols in COLUMNS.items()}
 """Nazwa klucza głównego dla każdej tabeli z `COLUMNS`."""
 
 # Wartości typów wyliczeniowych.
-EQUIPMENT_STATUSES = ["available", "rented", "maintenance", "retired"]
-"""Dozwolone statusy sprzętu."""
-
 PAYMENT_METHODS = ["cash", "card", "bank_transfer", "blik"]
 """Dozwolone sposoby płatności."""
 
@@ -119,11 +116,12 @@ def sql_literal(value) -> str:
     """Konwertuje obsługiwaną wartość Pythona na literał SQL.
 
     Args:
-        value: Wartość `None`, logiczna, liczbowa, datowa albo tekstowa.
+        value: Wartość `None`, logiczna, `int`, `Decimal`, datowa albo
+            tekstowa.
 
     Returns:
         Tekst literału SQL. Tekst jest zabezpieczany przez podwojenie
-        apostrofów, a liczby zmiennoprzecinkowe są zaokrąglane przez `money`.
+        apostrofów.
 
     Raises:
         TypeError: Gdy typ wartości nie jest obsługiwany.
@@ -134,8 +132,6 @@ def sql_literal(value) -> str:
         return "TRUE" if value else "FALSE"
     if isinstance(value, (int, Decimal)):
         return str(value)
-    if isinstance(value, float):
-        return str(money(value))
     if isinstance(value, datetime):  # przed date, bo datetime dziedziczy po date
         return "'" + value.replace(microsecond=0).isoformat(sep=" ") + "'"
     if isinstance(value, date):

@@ -48,10 +48,10 @@ def generate_all() -> dict[str, list[dict]]:
         powtarzalne. Końcowe statusy sprzętu są ustawiane po wypożyczeniach.
     """
     reset_random()
-    customers = generate_customers(N_CUSTOMERS)                      # Osoba 1
-    equipment = generate_equipment(N_EQUIPMENT)                      # Osoba 2
-    rentals, items, payments = generate_rentals(customers, equipment, N_RENTALS)  # Osoba 3
-    assign_final_statuses(equipment)                                 # Osoba 2
+    customers = generate_customers(N_CUSTOMERS)
+    equipment = generate_equipment(N_EQUIPMENT)
+    rentals, items, payments = generate_rentals(customers, equipment, N_RENTALS)
+    assign_final_statuses(equipment)
     # generate_rentals ("rented") i assign_final_statuses ("maintenance", "retired")
     # zmieniają statusy bezpośrednio w słownikach equipment, dlatego zapis do pliku
     # jest dopiero po wygenerowaniu wszystkiego.

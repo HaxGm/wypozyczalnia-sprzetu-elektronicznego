@@ -117,4 +117,12 @@ CREATE TABLE payments (
     type         payment_type   NOT NULL
 );
 
+-- ===== Indeksy =====
+
+-- PostgreSQL nie indeksuje kluczy obcych automatycznie.
+-- rental_items.rental_id obejmuje już UNIQUE (rental_id, equipment_id).
+CREATE INDEX rentals_customer_id_idx ON rentals (customer_id);
+CREATE INDEX rental_items_equipment_id_idx ON rental_items (equipment_id);
+CREATE INDEX payments_rental_id_idx ON payments (rental_id);
+
 COMMIT;

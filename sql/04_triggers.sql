@@ -329,7 +329,8 @@ BEGIN
         RETURN NEW;  -- brak wypożyczenia zgłosi klucz obcy
     END IF;
 
-    IF v_rental.is_cancelled THEN
+    -- Po anulowaniu wolno jeszcze oddać klientowi wpłaconą kaucję.
+    IF v_rental.is_cancelled AND NEW.type <> 'deposit_refund' THEN
         RAISE EXCEPTION 'Płatność nie może dotyczyć anulowanego wypożyczenia %.', NEW.rental_id
             USING ERRCODE = '23514';
     END IF;
@@ -344,7 +345,7 @@ END;
 $$;
 
 CREATE OR REPLACE TRIGGER payments_check
-    BEFORE INSERT OR UPDATE OF rental_id, payment_date ON public.payments
+    BEFORE INSERT OR UPDATE OF rental_id, payment_date, type ON public.payments
     FOR EACH ROW EXECUTE FUNCTION public.trg_payments_check();
 
 COMMIT;

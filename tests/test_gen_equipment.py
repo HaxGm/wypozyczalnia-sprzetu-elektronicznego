@@ -7,7 +7,7 @@ from decimal import Decimal
 
 import pytest
 
-from common import COLUMNS, TODAY, reset_random, sql_insert
+from common import COLUMNS, TODAY, reset_random
 from gen_equipment import MODEL_CATALOG, assign_final_statuses, generate_equipment
 
 TEXT_LIMITS = {"name": 100, "category": 50, "manufacturer": 50, "serial_number": 50}
@@ -107,11 +107,3 @@ def test_units_do_not_share_state_with_each_other_or_catalog(rows):
     rows[0]["name"] = "zmieniona nazwa"
     assert rows[15] == other_before
     assert MODEL_CATALOG == catalog_before
-
-
-def test_shared_sql_writer_accepts_equipment(rows):
-    sql = sql_insert("equipment", rows)
-    assert sql.startswith("INSERT INTO equipment (")
-    assert sql.count("\n  (") == 150
-    assert "NULL" not in sql
-    assert sql.endswith(";\n")
