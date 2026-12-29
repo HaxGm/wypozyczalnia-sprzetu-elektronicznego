@@ -9,31 +9,12 @@ CREATE OR REPLACE FUNCTION public.calculate_penalty(
     p_due_date date,
     p_return_date timestamp
 ) RETURNS numeric
-LANGUAGE plpgsql
+LANGUAGE sql
 IMMUTABLE
+STRICT  -- brak zwrotu (NULL) daje NULL, a nie karę 0
 SECURITY INVOKER
 AS $$
-BEGIN
-    IF p_daily_rate IS NULL OR p_due_date IS NULL THEN
-        RAISE EXCEPTION 'Stawka dzienna i termin zwrotu są wymagane.'
-            USING ERRCODE = '22004';
-    END IF;
-    IF p_daily_rate <= 0
-       OR p_daily_rate IN ('NaN'::numeric, 'Infinity'::numeric, '-Infinity'::numeric) THEN
-        RAISE EXCEPTION 'Stawka dzienna musi być dodatnią, skończoną liczbą.'
-            USING ERRCODE = '22023';
-    END IF;
-    IF NOT isfinite(p_due_date)
-       OR (p_return_date IS NOT NULL AND NOT isfinite(p_return_date)) THEN
-        RAISE EXCEPTION 'Termin i data zwrotu muszą być skończonymi datami.'
-            USING ERRCODE = '22023';
-    END IF;
-    IF p_return_date IS NULL THEN
-        RETURN NULL;
-    END IF;
-
-    RETURN round(greatest(0, p_return_date::date - p_due_date) * p_daily_rate * 1.5, 2);
-END;
+    SELECT round(greatest(0, p_return_date::date - p_due_date) * p_daily_rate * 1.5, 2);
 $$;
 
 COMMENT ON FUNCTION public.calculate_penalty(numeric, date, timestamp) IS
@@ -173,10 +154,6 @@ BEGIN
     IF p_as_of IS NULL THEN
         RAISE EXCEPTION 'Data obliczenia opóźnienia jest wymagana.'
             USING ERRCODE = '22004';
-    END IF;
-    IF NOT isfinite(p_as_of) THEN
-        RAISE EXCEPTION 'Data obliczenia opóźnienia musi być skończoną datą.'
-            USING ERRCODE = '22023';
     END IF;
 
     RETURN QUERY

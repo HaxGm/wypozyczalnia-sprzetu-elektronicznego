@@ -25,7 +25,6 @@ def test_money_rounds_to_cents(value, expected):
     (False, "FALSE"),
     (42, "42"),
     (Decimal("12.50"), "12.50"),
-    (2.5, "2.50"),
     (date(2025, 1, 2), "'2025-01-02'"),
     (datetime(2025, 1, 2, 3, 4, 5, 678), "'2025-01-02 03:04:05'"),
     ("Kowalski", "'Kowalski'"),
@@ -36,7 +35,7 @@ def test_sql_literal(value, expected):
     assert sql_literal(value) == expected
 
 
-@pytest.mark.parametrize("value", [[1, 2], {"a": 1}, object()])
+@pytest.mark.parametrize("value", [2.5, [1, 2], object()])
 def test_sql_literal_rejects_unknown_types(value):
     with pytest.raises(TypeError):
         sql_literal(value)

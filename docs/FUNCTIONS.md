@@ -42,8 +42,8 @@ kara = max(0, dzień zwrotu − termin zwrotu) × stawka dzienna × 1,5
 
 | Argument | Typ | Znaczenie |
 | --- | --- | --- |
-| `p_daily_rate` | `numeric` | Stawka zapisana w `rental_items.daily_rate`. Musi być dodatnią, skończoną liczbą. |
-| `p_due_date` | `date` | Termin z `rentals.due_date`. Jest wymagany. |
+| `p_daily_rate` | `numeric` | Stawka zapisana w `rental_items.daily_rate`. |
+| `p_due_date` | `date` | Termin z `rentals.due_date`. |
 | `p_return_date` | `timestamp` | Chwila zwrotu z `rental_items.return_date`. `NULL` oznacza brak zwrotu. |
 
 Wynik ma typ `numeric` i jest zaokrąglany do dwóch miejsc po przecinku.
@@ -60,9 +60,8 @@ SELECT public.calculate_penalty(
 -- 450.00
 ```
 
-Brak stawki lub terminu wywołuje błąd `22004`. Stawka niedodatnia, `NaN`,
-nieskończona stawka lub data wywołują błąd `22023`. Funkcja sprawdza
-te argumenty również wtedy, gdy data zwrotu jest `NULL`.
+Funkcja jest zadeklarowana jako `STRICT`, więc `NULL` w dowolnym argumencie daje `NULL`.
+Nie sprawdza, czy stawka jest dodatnia, bo pilnuje tego warunek `CHECK` w tabeli.
 
 ## `rental_fee` i `rental_deposit`
 
@@ -163,7 +162,7 @@ zwraca 10 wypożyczeń. Wynik zawiera:
 
 Największe opóźnienia są wyświetlane jako pierwsze; przy remisie decyduje ID
 wypożyczenia. Termin przypadający na `p_as_of` nie jest jeszcze przekroczony.
-Jawne `NULL` wywołuje błąd `22004`, a nieskończona data błąd `22023`.
+Jawne `NULL` wywołuje błąd `22004`.
 
 Parametr daty służy obliczeniu opóźnienia. Raport odczytuje bieżące daty zwrotu
 w bazie, więc nie odtwarza historii pozycji, które zostały już zwrócone.

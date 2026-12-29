@@ -79,3 +79,9 @@ Przechowuje informacje o płatnościach powiązanych z wypożyczeniami.
 | `amount` | Kwota płatności, zawsze dodatnia. Kierunek przepływu (wpłata lub zwrot) wynika z `type`. | `numeric(10,2)` | `NOT NULL`, `CHECK (amount > 0)` |
 | `method` | Sposób płatności: `cash`, `card`, `bank_transfer`, `blik`. | `payment_method` (enum) | `NOT NULL` |
 | `type` | Rodzaj płatności: `rental_fee`, `deposit`, `deposit_refund`, `penalty`. | `payment_type` (enum) | `NOT NULL` |
+
+## Indeksy
+
+PostgreSQL sam tworzy indeksy dla kluczy głównych i kolumn `UNIQUE`, ale nie dla kluczy obcych.
+Dlatego dodane są indeksy na `rentals.customer_id`, `rental_items.equipment_id` i `payments.rental_id`.
+Kolumna `rental_items.rental_id` nie potrzebuje osobnego, bo jest pierwsza w `UNIQUE (rental_id, equipment_id)`.
